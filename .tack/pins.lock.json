@@ -1,4 +1,11 @@
 {
+  "$declared": {
+    "catppuccin": "github:catppuccin/nix",
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "home-manager": "github:nix-community/home-manager",
+    "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
+    "spicetify-nix": "github:Gerg-L/spicetify-nix"
+  },
   "catppuccin": {
     "type": "github",
     "owner": "catppuccin",
