@@ -6,7 +6,7 @@
   autoPatchelfHook,
   icu,
   openssl,
-  libz,
+  zlib,
   glibc,
   libkrb5,
   coreutils,
@@ -18,15 +18,15 @@ let
     {
       x86_64-linux = {
         arch = "linux-x64";
-        hash = "sha256-NnINb4ywaINKqNagJK6XampTqhBb3ztT/crNe0YV0fg=";
+        hash = "sha256-ZK76yJ3zrGmhKRYmYCLXl6poUa3B1NAnYemzjuKbuN8=";
       };
       aarch64-linux = {
         arch = "linux-arm64";
-        hash = "sha256-ejzWiDT7Ie3rWkfXHUEyIJGh7Tn/vwXAHRz7q7gwjD8=";
+        hash = "sha256-c+uPJnWcnjjaFYDh2hlZ45GxhPPc+7cCbZjfK3A9Sss=";
       };
       aarch64-darwin = {
         arch = "darwin-arm64";
-        hash = "sha256-LXAtSvfxEGxt7YHMl8S9imDIb6/Mfi7BsTamwnx9sGE=";
+        hash = "sha256-sBtDewb197Spa8oQlRPyZDZPu4aCj8zGXuTxd8aWj6s=";
       };
     }
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}")
@@ -38,8 +38,8 @@ let
   #       everyone to reuse.
   # check version in: https://github.com/dotnet/vscode-csharp/blob/main/package.json
   roslyn-copilot = fetchzip {
-    url = "https://roslyn.blob.core.windows.net/releases/Microsoft.VisualStudio.Copilot.Roslyn.LanguageServer-18.3.72-alpha.zip";
-    hash = "sha256-vzowJOPp/VVeWkPihvWX2jvTrbFMZMtgX03eLezdanE=";
+    url = "https://download.visualstudio.microsoft.com/download/pr/03c6f8ad-7ff9-45ee-a2b3-ede2fc612d9a/Microsoft.VisualStudio.Copilot.Roslyn.LanguageServer-18.13.498.zip";
+    hash = "sha256-jgOjhFvsqeVZGvrErSpbxSm3jU9KIU0/UI0L5REG81s=";
     postFetch = ''
       touch "$out/install.Lock"
     '';
@@ -49,7 +49,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "csharp";
     publisher = "ms-dotnettools";
-    version = "2.160.4";
+    version = "11.10.7";
     inherit (extInfo) hash arch;
   };
 
@@ -63,7 +63,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
     (lib.getLib glibc) # libgcc_s.so.1
     (lib.getLib icu) # libicui18n.so libicuuc.so
     (lib.getLib libkrb5) # libgssapi_krb5.so
-    (lib.getLib libz) # libz.so.1
+    (lib.getLib zlib) # libz.so.1
     (lib.getLib openssl) # libopenssl.so.3
     (lib.getLib stdenv.cc.cc) # libstdc++.so.6
   ];
