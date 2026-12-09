@@ -21,7 +21,7 @@
       withPython3 = false;
       withRuby = false;
       extraPackages = with pkgs; [
-        mermaid-cli # mermaid preview
+        # mermaid-cli # mermaid preview
         tree-sitter # needed for nvim-treesitter rewrite
         inotify-tools # better file watching
         gnumake # for luasnip
