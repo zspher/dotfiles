@@ -34,6 +34,7 @@
         lemminx-maven-ext = pkgs.callPackage ./lemminx-maven-ext { };
         libtexprintf = pkgs.callPackage ./libtexprintf { };
         ms-dotnettools = pkgs.callPackage ./ms-dotnettools.csharp { };
+        msbuild-project-tools-server = pkgs.callPackage ./msbuild-project-tools-server { };
         netpad = pkgs.callPackage ./netpad { }; # unused
         odin4 = pkgs.callPackage ./odin4 { }; # unused
         sddm-corners-theme = pkgs.callPackage ./sddm-corners-theme { };
