@@ -58,6 +58,7 @@
         #-- c#
         # roslyn-ls # LSP
         self.packages.${pkgs.stdenv.hostPlatform.system}.csharp-tools # LSP
+        self.packages.${pkgs.stdenv.hostPlatform.system}.msbuild-project-tools-server # LSP msbuild
 
         #-- bash
         bash-language-server # LSP

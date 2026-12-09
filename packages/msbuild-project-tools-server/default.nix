@@ -8,6 +8,7 @@ buildDotnetModule (finalAttrs: {
   pname = "msbuild-project-tools-server";
   version = "0.7.0-unstable-2026-10-05";
 
+  __structuredAttrs = true;
   src = fetchFromGitHub {
     owner = "tintoy";
     repo = "msbuild-project-tools-server";
