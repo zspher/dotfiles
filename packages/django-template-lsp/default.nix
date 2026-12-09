@@ -15,7 +15,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "django-template-lsp";
   version = "1.3.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "fourdigits";
