@@ -9,7 +9,7 @@
   home.packages = with pkgs; [
     kdePackages.ark
     brightnessctl
-    gnome-pomodoro
+    focustimer
     (nwg-displays.override { hyprlandSupport = true; })
     pavucontrol
     playerctl
