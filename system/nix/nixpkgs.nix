@@ -20,34 +20,6 @@
       # roslyn-ls = inputs.nixpkgs-old-roslyn-ls.legacyPackages.${prev.system}.roslyn-ls;
       # })
       (final: prev: {
-        # FIX: get rid of `NO_RESULT_CALLBACK_FOUND` error
-        taplo = prev.taplo.overrideAttrs (
-          finalAttrs: oldAttrs: {
-            version = "0.10.0";
-
-            src = final.fetchFromGitHub {
-              owner = "tamasfe";
-              repo = "taplo";
-              rev = "b673b44df2773db8673a00df2e7654b769f7fde7";
-              hash = "sha256-z+B0f6+PfLgEWeJodQ9xfzf1cuPPwZFfy/epPCiC4eU=";
-            };
-
-            patches = [ ];
-
-            cargoDeps = final.rustPlatform.fetchCargoVendor {
-              inherit (finalAttrs) src patches;
-              hash = "sha256-9BF+S3QrPtbuWKEbEtqNq1dBAy7l1LDK/aMWL54TcmY=";
-            };
-          }
-        );
-
-        # FIX: rofi memory leak when mode switch
-        rofi-unwrapped = prev.rofi-unwrapped.overrideAttrs (oldAttrs: {
-          patches = [
-            ./rofi.patch
-          ];
-        });
-
         # TODO: remove when upstream updates
         neovim-unwrapped = prev.neovim-unwrapped.overrideAttrs (
           finalAttrs: oldAttrs:
