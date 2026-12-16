@@ -18,6 +18,7 @@ buildDotnetModule (finalAttrs: {
   };
 
   nugetDeps = ./deps.json;
+  dotnet-sdk = dotnetCorePackages.sdk_8_0;
   projectFile = "src/LanguageServer/LanguageServer.csproj";
   useDotnetFromEnv = true;
   executables = [ "MSBuildProjectTools.LanguageServer.Host" ];
