@@ -8,13 +8,14 @@
     ];
 
     extraGroups = [
-      "wheel"
+      "gamemode"
+      "i2c"
+      "kvm"
+      "libvirtd"
       "networkmanager"
       "syncthing"
-      "libvirtd"
       "uinput"
-      "i2c"
-      "gamemode"
+      "wheel"
     ];
   };
 }
