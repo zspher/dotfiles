@@ -1,0 +1,6 @@
+{ ... }:
+{
+  programs.rex = {
+    enable = true;
+  };
+}

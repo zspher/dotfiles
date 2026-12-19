@@ -22,3 +22,6 @@ url = "github:catppuccin/nix"
 
 [inputs.spicetify-nix]
 url = "github:Gerg-L/spicetify-nix"
+
+[inputs.rex]
+url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"

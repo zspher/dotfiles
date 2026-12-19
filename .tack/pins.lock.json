@@ -4,6 +4,7 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "home-manager": "github:nix-community/home-manager",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
+    "rex": "https://pkgs.superlogical.com/rex/nix/stable.tar.gz",
     "spicetify-nix": "github:Gerg-L/spicetify-nix"
   },
   "catppuccin": {
@@ -40,6 +41,12 @@
     "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
     "lastModified": 1797460341,
     "public": true
+  },
+  "rex": {
+    "type": "tarball",
+    "url": "https://pkgs.superlogical.com/rex/nix/stable/1.0.1.tar.gz",
+    "narHash": "sha256-XsMHbwTwIsvGv53ffvOh1uXjt6u3FiDJWQxrCCQEXO0=",
+    "lastModified": 1796316660
   },
   "spicetify-nix": {
     "type": "github",

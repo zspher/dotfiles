@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   imports = [
     ./bash.nix
@@ -13,6 +13,7 @@
     ./less.nix
     ./man.nix
     ./neovim
+    ./rex.nix
     ./starship.nix
     ./tealdeer.nix
     ./tmux.nix

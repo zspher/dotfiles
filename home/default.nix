@@ -12,6 +12,7 @@
     inputs.spicetify-nix.homeManagerModules.default
     # inputs.walker.homeManagerModules.default
     # inputs.hyprland.homeManagerModules.default
+    inputs.rex.homeManagerModules.default
     self.homeModules.catppuccin # requires catppuccin/nix
   ];
   home = {
