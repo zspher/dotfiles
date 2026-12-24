@@ -35,7 +35,7 @@
         rust-analyzer # LSP, required by rustaceanvim
 
         #-- lua
-        lua-language-server # LSP
+        emmylua-ls
         stylua # formatter
 
         #-- nix
