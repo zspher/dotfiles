@@ -4,7 +4,7 @@
     ./kitty
     ./dolphin.nix
     ./wakatime.nix
-    ./idea.nix # TODO: remove after class
+    # ./idea.nix
   ];
   home.packages = with pkgs; [
     kdePackages.ark
