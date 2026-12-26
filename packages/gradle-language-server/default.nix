@@ -3,7 +3,6 @@
   stdenvNoCC,
   vscode-extensions,
   vscode-gradle ? vscode-extensions.vscjava.vscode-gradle,
-  writers,
   jdk_headless,
   jre_minimal,
 }:
@@ -15,36 +14,48 @@ let
       "java.logging"
       "java.xml"
       "jdk.crypto.ec"
+      "java.desktop"
+      "java.sql"
     ];
     jdk = jdk_headless;
   };
-  bridge = writers.writePython3Bin "gradle-lsp-bridge" {
-    flakeIgnore = [
-      "E501"
-    ];
-  } (builtins.readFile ./bridge.py);
+  libDir = "${vscode-gradle}/share/vscode/extensions/vscjava.vscode-gradle/lib";
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "gradle-language-server";
-  version = "3.18.0";
+  version = vscode-gradle.version;
   __structuredAttrs = true;
 
   src = ./.;
 
   nativeBuildInputs = [
     makeWrapper
+    jdk_headless
   ];
 
   buildInputs = [
-    bridge
     jre
-    vscode-gradle
   ];
 
-  installPhase = ''
-    mkdir -p $out/bin
+  buildPhase = ''
+    runHook preBuild
 
-    makeWrapper ${bridge}/bin/gradle-lsp-bridge $out/bin/gradle-language-server \
-      --add-flags "'${vscode-gradle}/share/vscode/extensions/vscjava.vscode-gradle/' ${jdk_headless}"
+    cp ${./StdioLauncher.java} StdioLauncher.java
+    ${jdk_headless}/bin/javac -cp "${libDir}/*" -d classes StdioLauncher.java
+    ${jdk_headless}/bin/jar --create --file gradle-lsp-stdio.jar -C classes .
+
+    runHook postBuild
+  '';
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p $out/bin $out/share/gradle-language-server
+    cp gradle-lsp-stdio.jar $out/share/gradle-language-server/
+
+    makeWrapper ${jre}/bin/java $out/bin/gradle-language-server \
+      --add-flags "-Dfile.encoding=UTF-8 -cp '${libDir}/*:$out/share/gradle-language-server/gradle-lsp-stdio.jar' StdioLauncher"
+
+    runHook postInstall
   '';
 })
