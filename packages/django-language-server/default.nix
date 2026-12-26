@@ -6,18 +6,18 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "django-language-server";
-  version = "6.0.3";
+  version = "6.1.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "joshuadavidthomas";
     repo = "django-language-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WQRAVwgkT5E7daHMTd4nSfMqbULMcUI2tIlXNgRlOsc=";
+    hash = "sha256-pEXO3hpA/uy4wfNncL33JWXkcAqkIjTZkODarpbpY2Y=";
   };
 
   cargoBuildFlags = [ "--package=djls" ];
-  cargoHash = "sha256-EjGHTOvYricjUhWB5GxGXxZK7TYnFbEvEyi1kER+JA4=";
+  cargoHash = "sha256-+wQCD/P4novQNpth8Jl80YhoUQDG4dnAynSdHni8tjQ=";
 
   # Tests require additional setup and data files
   doCheck = false;
